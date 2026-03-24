@@ -157,6 +157,8 @@ public class Router extends Device {
 				}
 			}
 		}
+		System.out.println("Current route table:");
+		System.out.println(this.routeTable.toString());
 	}
 
 	private Ethernet buildRIPResponsePacket(Ethernet requestPacket, Iface iface) {
