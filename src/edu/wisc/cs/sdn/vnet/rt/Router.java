@@ -96,6 +96,7 @@ public class Router extends Device {
 		UDP udpPacket = (UDP) ipv4Packet.getPayload();
 
 		if (udpPacket != null && udpPacket.getDestinationPort() == UDP.RIP_PORT) {
+			System.out.println("UDP dst port = " + udpPacket.getDestinationPort());
 			return (RIPv2) udpPacket.getPayload();
 		}
 
@@ -104,6 +105,9 @@ public class Router extends Device {
 	}
 
 	private void handleRIPPacket(Ethernet requestPacket, RIPv2 packet, Iface inIface) {
+		System.out.println("RIP packet received on " + inIface.getName());
+		System.out.println("RIP command = " + packet.getCommand());
+
 		if (packet.getCommand() == RIPv2.COMMAND_REQUEST) {
 			Ethernet responsePacket = buildRIPResponsePacket(requestPacket, inIface);
 			sendPacket(responsePacket, inIface);
@@ -202,6 +206,7 @@ public class Router extends Device {
 	}
 
 	private void broadcastRIPResponse() {
+		System.out.println("Broadcasting unsolicited RIP response");
 		for (Iface iface : this.interfaces.values()) {
 			Ethernet responsePacket = buildRIPResponsePacket(null, iface);
 			sendPacket(responsePacket, iface);
